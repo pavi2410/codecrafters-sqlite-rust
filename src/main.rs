@@ -24,6 +24,14 @@ fn main() -> Result<()> {
             let page_size = u16::from_be_bytes([header[16], header[17]]);
 
             println!("database page size: {}", page_size);
+
+            let mut table_header = [0; 8];
+
+            file.read_exact(&mut table_header)?;
+
+            let num_tables = u16::from_be_bytes([table_header[3], table_header[4]]);
+
+            println!("number of tables: {}", num_tables);
         }
         _ => bail!("Missing or invalid command passed: {}", command),
     }
